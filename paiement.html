@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>SPORAMI · Paiement</title>
+<style>
+  :root { color-scheme: light; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; box-sizing: border-box;
+         font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f7ff; color: #0b1b3a; }
+  main { max-width: 420px; width: 100%; background: #fff; border-radius: 24px; padding: 32px 24px; text-align: center;
+         box-shadow: 0 10px 40px rgba(11, 27, 58, .08); }
+  .icon { width: 64px; height: 64px; border-radius: 50%; margin: 0 auto 16px; display: flex; align-items: center; justify-content: center;
+          font-size: 32px; color: #fff; background: #2f6bff; }
+  h1 { font-size: 22px; margin: 0 0 10px; }
+  p { font-size: 16px; line-height: 1.5; margin: 0 0 8px; color: #44527a; }
+  .code { font-family: ui-monospace, Menlo, monospace; font-size: 30px; font-weight: 800; color: #2f6bff; margin: 12px 0; letter-spacing: 1px; }
+</style>
+</head>
+<body>
+<main>
+  <div class="icon" id="icon">✓</div>
+  <h1 id="title">Merci !</h1>
+  <p id="text">Tu peux retourner dans l'app SPORAMI.</p>
+  <div class="code" id="code" hidden></div>
+</main>
+<script>
+  var q = new URLSearchParams(location.search);
+  var title = document.getElementById("title"), text = document.getElementById("text"), icon = document.getElementById("icon");
+  if (q.get("ok")) {
+    title.textContent = "Paiement reçu";
+    text.textContent = "Ferme cette page et retourne dans SPORAMI : ta réservation apparaît dans « Mes réservations ». Donne ton code au club à ton arrivée.";
+    var c = (q.get("code") || "").toUpperCase();
+    if (/^SP-\d{5}$/.test(c)) { var el = document.getElementById("code"); el.textContent = c; el.hidden = false; }
+  } else if (q.get("annule")) {
+    icon.textContent = "↩"; icon.style.background = "#8a94ad";
+    title.textContent = "Paiement annulé";
+    text.textContent = "Rien n'a été débité. Retourne dans SPORAMI pour reprendre ton paiement (ta place est gardée 10 minutes).";
+  } else if (q.get("club") === "ok") {
+    title.textContent = "Compte de paiement enregistré";
+    text.textContent = "Retourne dans SPORAMI et touche « J'ai terminé : actualiser » pour activer les paiements de ton club.";
+  } else if (q.get("club") === "reprendre") {
+    icon.textContent = "!"; icon.style.background = "#e6a100";
+    title.textContent = "Configuration à reprendre";
+    text.textContent = "Retourne dans SPORAMI et touche « Terminer la configuration » pour continuer.";
+  }
+</script>
+</body>
+</html>
