@@ -11,7 +11,9 @@
           "/rejoindre*",
           "/evenement*",
           "/club*",
-          "/email-verifie*"
+          "/email-verifie*",
+          "/seance*",
+          "/competition*"
         ],
         "components": [
           {
@@ -29,6 +31,14 @@
           {
             "/": "/email-verifie*",
             "comment": "Retour dans l'appli après la vérification de l'e-mail"
+          },
+          {
+            "/": "/seance*",
+            "comment": "Lien d'une séance (envoyé sur WhatsApp, Instagram…)"
+          },
+          {
+            "/": "/competition*",
+            "comment": "Compétition entre écoles : le direct"
           }
         ]
       }
